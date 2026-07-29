@@ -5,11 +5,13 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Aktifkan CORS agar frontend React (Vite) bisa mengakses API (Modul 10)
   app.enableCors({
     origin: true,
     credentials: true,
   });
 
+  // Validasi global berbasis DTO (Modul 2 & 9)
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
