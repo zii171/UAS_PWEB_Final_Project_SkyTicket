@@ -19,15 +19,20 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (password !== confirmPassword) {
+      setError('Password dan Konfirmasi Password tidak sama.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      const user = await login(email, password);
-      showToast(`Selamat datang kembali, ${user.name}!`);
-      const redirectTo = location.state?.from || (user.role === 'admin' ? '/dashboard' : '/');
-      navigate(redirectTo, { replace: true });
+      await register(name, email, password); 
+      
+      showToast('Pendaftaran berhasil! Silakan login.');
+      navigate('/login', { replace: true });
     } catch (err) {
-      showToast('Login gagal, cek kembali email dan password kamu.', 'error');
-      setError(err.response?.data?.message || 'Login gagal, coba lagi.');
+      showToast('Gagal mendaftar, cek kembali data kamu.', 'error');
+      setError(err.response?.data?.message || 'Terjadi kesalahan, silakan coba lagi.');
     } finally {
       setIsSubmitting(false);
     }
