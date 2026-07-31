@@ -1,7 +1,6 @@
 # SkyTicket 
 
-Website pencarian & pemesanan **tiket pesawat**, terinspirasi desain
-Traveloka, dibangun full-stack dengan menerapkan konsep dari Modul
+Website pencarian & pemesanan **tiket pesawat**, dibangun full-stack dengan menerapkan konsep dari Modul
 Praktikum 1–12:
 
 | Modul | Konsep | Diterapkan di |
@@ -24,7 +23,8 @@ Praktikum 1–12:
 ```
 SkyTicket/
 ├── backend/     # NestJS + TypeORM + MySQL + JWT
-└── frontend/    # React + Vite + Tailwind CSS v4
+├── frontend/    # React + Vite + Tailwind CSS v4
+└── database/    # Xampp + Mysql
 ```
 
 ## 1. Setup Database (MySQL via XAMPP)
@@ -34,8 +34,6 @@ SkyTicket/
    ```
    skyticket_db
    ```
-   (Tidak perlu buat tabel manual — TypeORM akan otomatis membuatnya lewat `synchronize: true`)
-
 ## 2. Menjalankan Backend
 
 ```bash
@@ -88,16 +86,16 @@ Frontend berjalan di `http://localhost:5173`.
 
 ## 5. Endpoint API Penting
 
-| Method | Endpoint | Akses |
-|---|---|---|
-| POST | `/api/v1/auth/register` | Publik |
-| POST | `/api/v1/auth/login` | Publik |
-| GET | `/api/v1/auth/profile` | Login |
-| GET | `/api/v1/flights?originCity=&destinationCity=&departureDate=&tripType=&isDomestic=&isPopular=` | Publik |
-| GET | `/api/v1/flights/:id` | Publik |
-| POST/PUT/DELETE | `/api/v1/flights` | Admin |
-| GET/POST | `/api/v1/bookings` | Login |
-| PUT/DELETE | `/api/v1/bookings/:id` | Login (pemilik) / Admin |
+| Method          | Endpoint                                                                                       |    Akses    |
+|-----------------|------------------------------------------------------------------------------------------------|-------------|
+| POST            | `/api/v1/auth/register`                                                                        |   Publik    |
+| POST            | `/api/v1/auth/login`                                                                           |   Publik    |
+| GET             | `/api/v1/auth/profile`                                                                         |    Login    |
+| GET             | `/api/v1/flights?originCity=&destinationCity=&departureDate=&tripType=&isDomestic=&isPopular=` |   Publik    |
+| GET             | `/api/v1/flights/:id`                                                                          |   Publik    |
+| POST/PUT/DELETE | `/api/v1/flights`                                                                              |    Admin    |
+| GET/POST        | `/api/v1/bookings`                                                                             |    Login    |
+| PUT/DELETE      | `/api/v1/bookings/:id`                                                                         | Login Admin |
 
 ## 6. Penjelasan Framework & Alasan Penggunaan
 
@@ -113,23 +111,7 @@ Frontend berjalan di `http://localhost:5173`.
 
 ---
 
-## 7. Relasi Tabel (Entity Relationship Diagram)
-
-*(Untuk menampilkan gambar di sini, simpan hasil screenshot relasi dari phpMyAdmin ke dalam folder project misal `frontend/src/assets/erd.png`, lalu gunakan kode di bawah ini)*
-
-![Relasi Tabel SkyTicket](./path/ke/gambar/erd.png)
-
-**Cara melihat relasi tabel di phpMyAdmin:**
-Buka database `skyticket_db` > klik tab **Designer** (biasanya ada di menu *Lainnya/More* di ujung kanan) > rapikan kotak-kotak tabelnya agar garis relasinya terlihat jelas > **Screenshot**.
-
-*Terdapat relasi antara:*
-*   Tabel `User` (1) ke Tabel `Bookings` (N) -> Satu user bisa memiliki banyak pesanan tiket.
-*   Tabel `Flight` (1) ke Tabel `Bookings` (N) -> Satu jadwal penerbangan bisa dipesan dalam banyak transaksi booking.
-*   *(Tambahkan penjelasan relasi tabel promo_codes jika ada)*
-
----
-
-## 8. Penjelasan Singkat Source Code (Per Halaman)
+## 7. Penjelasan Singkat Source Code (Per Halaman)
 
 Berikut adalah penjelasan komponen kode berdasarkan halaman utama yang dibuat:
 
